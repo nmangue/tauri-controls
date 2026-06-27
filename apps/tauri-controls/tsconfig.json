@@ -2,13 +2,17 @@
   "compilerOptions": {
     "target": "ESNext",
     "useDefineForClassFields": true,
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ESNext"
+    ],
     "allowJs": false,
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
@@ -18,12 +22,26 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "declarationMap": true,
-    "baseUrl": ".",
     "paths": {
-      "tauri-controls": ["src/tauri-controls/index.ts"]
+      "src/*": [
+        "./src/*"
+      ],
+      "tauri-controls": [
+        "./src/tauri-controls/index.ts"
+      ]
     },
-    "typeRoots": ["node_modules/@types", "src/tauri-controls/types.ts"]
+    "typeRoots": [
+      "node_modules/@types",
+      "src/tauri-controls/types.ts"
+    ]
   },
-  "include": ["src", "src/tauri-controls"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": [
+    "src",
+    "src/tauri-controls"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
 }
