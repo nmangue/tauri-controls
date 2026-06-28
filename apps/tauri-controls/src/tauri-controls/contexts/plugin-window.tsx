@@ -1,3 +1,4 @@
+import { getCurrentWindow } from "@tauri-apps/api/window"
 import type { Window } from "@tauri-apps/api/window"
 import React, { createContext, useCallback, useEffect, useState } from "react"
 import { getOsType } from "../libs/plugin-os"
@@ -35,8 +36,8 @@ export const TauriAppWindowProvider: React.FC<TauriAppWindowProviderProps> = ({
   // https://github.com/tauri-apps/plugins-workspace/issues/217
   useEffect(() => {
     if (typeof window !== "undefined") {
-      import("@tauri-apps/api").then((module) => {
-        setAppWindow(module.window.getCurrent())
+      import("@tauri-apps/api").then(() => {
+        setAppWindow(getCurrentWindow())
       })
     }
   }, [])
