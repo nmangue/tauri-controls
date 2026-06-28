@@ -57,5 +57,6 @@
         "installerIcon": "./icons/icon.ico"
       }
     }
-  }
+  },
+  "plugins": {}
 }

@@ -1,4 +1,4 @@
-import type { Window } from "@tauri-apps/api/window"
+import type { Window } from "@tauri-apps/api/webviewWindow"
 import { writable, type Writable, get } from "svelte/store"
 
 export let appWindow: Writable<Window | undefined> = writable(undefined);
